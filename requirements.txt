@@ -1,0 +1,44 @@
+# Legacy Dependencies
+Flask==1.1.4
+SQLAlchemy==1.4.23
+Werkzeug==1.0.1
+
+# Modern Dependencies
+fastapi==0.104.1
+uvicorn==0.24.0
+sqlalchemy==2.0.23
+pydantic==2.5.0
+python-multipart==0.0.6
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dotenv==1.0.0
+
+# Analysis Tools
+bandit==1.7.5
+safety==2.3.5
+radon==6.0.1
+vulture==2.10
+pylint==3.0.3
+black==23.11.0
+isort==5.12.0
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+httpx==0.25.2
+
+# Documentation
+mkdocs==1.5.3
+mkdocs-material==9.4.8
+
+# CI/CD
+pre-commit==3.6.0
+
+# Performance
+redis==5.0.1
+psutil==5.9.6
+
+# Report Generation
+jinja2==3.1.2
+matplotlib==3.8.2
+plotly==5.17.0

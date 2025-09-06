@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legacy E-commerce Shop</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .product { border: 1px solid #ccc; padding: 10px; margin: 10px 0; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Legacy E-commerce Shop</h1>
+    
+    <div id="login-form">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <div id="login-message"></div>
+    </div>
+    
+    <div id="products-section" style="display: none;">
+        <h2>Products</h2>
+        <div id="products-list"></div>
+        
+        <h3>Add New Product</h3>
+        <form id="productForm">
+            <input type="text" id="productName" placeholder="Product Name" required>
+            <input type="number" id="productPrice" placeholder="Price" step="0.01" required>
+            <input type="text" id="productDescription" placeholder="Description" required>
+            <input type="number" id="productStock" placeholder="Stock" required>
+            <input type="text" id="productCategory" placeholder="Category" required>
+            <button type="submit">Add Product</button>
+        </form>
+        <div id="product-message"></div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Legacy jQuery code with global variables and no error handling
+        var currentUser = null;
+        
+        $('#loginForm').submit(function(e) {
+            e.preventDefault();
+            
+            var username = $('#username').val();
+            var password = $('#password').val();
+            
+            $.ajax({
+                url: '/api/users/login',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    username: username,
+                    password: password
+                }),
+                success: function(response) {
+                    $('#login-message').html('<div class="success">Login successful!</div>');
+                    currentUser = username;
+                    $('#login-form').hide();
+                    $('#products-section').show();
+                    loadProducts();
+                },
+                error: function(xhr) {
+                    $('#login-message').html('<div class="error">Login failed: ' + xhr.responseJSON.error + '</div>');
+                }
+            });
+        });
+        
+        function loadProducts() {
+            $.ajax({
+                url: '/api/products',
+                method: 'GET',
+                success: function(products) {
+                    var html = '';
+                    for (var i = 0; i < products.length; i++) {
+                        var product = products[i];
+                        html += '<div class="product">';
+                        html += '<h4>' + product.name + '</h4>';
+                        html += '<p>Price: $' + product.price + '</p>';
+                        html += '<p>' + product.description + '</p>';
+                        html += '<p>Stock: ' + product.stock + '</p>';
+                        html += '<p>Category: ' + product.category + '</p>';
+                        html += '</div>';
+                    }
+                    $('#products-list').html(html);
+                },
+                error: function(xhr) {
+                    $('#products-list').html('<div class="error">Failed to load products</div>');
+                }
+            });
+        }
+        
+        $('#productForm').submit(function(e) {
+            e.preventDefault();
+            
+            var productData = {
+                name: $('#productName').val(),
+                price: parseFloat($('#productPrice').val()),
+                description: $('#productDescription').val(),
+                stock: parseInt($('#productStock').val()),
+                category: $('#productCategory').val()
+            };
+            
+            $.ajax({
+                url: '/api/products',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(productData),
+                success: function(response) {
+                    $('#product-message').html('<div class="success">Product added successfully!</div>');
+                    $('#productForm')[0].reset();
+                    loadProducts();
+                },
+                error: function(xhr) {
+                    $('#product-message').html('<div class="error">Failed to add product: ' + xhr.responseJSON.error + '</div>');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
